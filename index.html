@@ -1,1 +1,93 @@
-<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>Virus Clicker Game</title>\n    <style>\n        body {\n            font-family: Arial, sans-serif;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            height: 100vh;\n            background-color: #f0f0f0;\n        }\n        #game {\n            text-align: center;\n            background: white;\n            padding: 20px;\n            border-radius: 10px;\n            box-shadow: 0 0 10px rgba(0,0,0,0.1);\n        }\n        #clicker {\n            padding: 10px 20px;\n            font-size: 24px;\n            cursor: pointer;\n        }\n    </style>\n</head>\n<body>\n    <div id="game">\n        <h1>Virus Clicker Game</h1>\n        <p>Clicks: <span id="clicks">0</span></p>\n        <button id="clicker">Click Me!</button>\n    </div>\n    <script>\n        let clicks = 0;\n        const clicksDisplay = document.getElementById('clicks');\n        const clicker = document.getElementById('clicker');\n\n        clicker.addEventListener('click', () => {\n            clicks++;\n            clicksDisplay.innerText = clicks;\n        });\n    </script>\n</body>\n</html>\n
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>Advanced Virus Clicker Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; text-align: center; }
+        #game { margin: 20px; padding: 20px; border: 1px solid #ccc; border-radius: 5px; background: white; }
+        button { padding: 10px 15px; font-size: 16px; color: #fff; background-color: #28a745; border: none; border-radius: 5px; cursor: pointer; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div id='game'>
+        <h1>Advanced Virus Clicker</h1>
+        <div id='money'>Money: $<span id='moneyAmount'>0</span></div>
+        <button id='clickButton'>Click to infect!</button>
+        <div id='upgrades' class='hidden'>
+            <h2>Upgrades</h2>
+            <button id='autoClicker'>Buy Auto-Clicker ($100)</button>
+            <button id='multiplier'>Buy Multiplier ($500)</button>
+        </div>
+        <div id='achievements' class='hidden'>
+            <h2>Achievements</h2>
+            <ul id='achievementsList'></ul>
+        </div>
+    </div>
+    <script>
+        let money = 0;
+        let autoClicker = 0;
+        let multiplier = 1;
+        let achievementCount = 0;
+
+        function updateMoneyDisplay() {
+            document.getElementById('moneyAmount').innerText = money;
+            if (money >= 100) document.getElementById('upgrades').classList.remove('hidden');
+            if (achievementCount > 0) document.getElementById('achievements').classList.remove('hidden');
+        }
+
+        document.getElementById('clickButton').onclick = function() {
+            money += multiplier;
+            updateMoneyDisplay();
+            trackStats();
+        };
+
+        document.getElementById('autoClicker').onclick = function() {
+            if (money >= 100) {
+                money -= 100;
+                autoClicker += 1;
+                setInterval(() => {
+                    money += autoClicker;
+                    updateMoneyDisplay();
+                }, 1000);
+                updateMoneyDisplay();
+            }
+        };
+
+        document.getElementById('multiplier').onclick = function() {
+            if (money >= 500) {
+                money -= 500;
+                multiplier *= 2;
+                updateMoneyDisplay();
+            }
+        };
+
+        function trackStats() {
+            achievementCount += 1;
+            const li = document.createElement('li');
+            li.innerText = 'Achievement unlocked! Total: ' + achievementCount;
+            document.getElementById('achievementsList').appendChild(li);
+            saveToLocalStorage();
+        }
+
+        function saveToLocalStorage() {
+            localStorage.setItem('money', money);
+            localStorage.setItem('autoClicker', autoClicker);
+            localStorage.setItem('multiplier', multiplier);
+        }
+
+        function loadFromLocalStorage() {
+            money = localStorage.getItem('money') ? parseInt(localStorage.getItem('money')) : 0;
+            autoClicker = localStorage.getItem('autoClicker') ? parseInt(localStorage.getItem('autoClicker')) : 0;
+            multiplier = localStorage.getItem('multiplier') ? parseInt(localStorage.getItem('multiplier')) : 1;
+            updateMoneyDisplay();
+        }
+
+        window.onload = function() {
+            loadFromLocalStorage();
+        };
+    </script>
+</body>
+</html>
